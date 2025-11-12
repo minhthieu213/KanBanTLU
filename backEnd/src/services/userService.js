@@ -4,6 +4,7 @@ import { StatusCodes } from "http-status-codes"
 import bcryptjs from "bcryptjs"
 import {v4 as uuidv4} from "uuid"
 import { pickUser } from "~/utils/formatter"
+import { BrevoProvider } from "~/providers/BrevoProvider"
 
 const createNew = async (reqBody) => {
     try {
@@ -33,6 +34,7 @@ const createNew = async (reqBody) => {
         <h3>${verifycationLink}</h3>
         <h3>Sincerely,<br/> Minh Thieu </h3>
         `
+        await BrevoProvider.sendEmail(getNewUser.email, customSubject, htmlContent)
         // return tra ve du lieu phia controller
         return pickUser(getNewUser)
     } catch (error) { throw error }

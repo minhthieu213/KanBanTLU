@@ -7,7 +7,7 @@ function App() {
   return (
     <Routes>
       <Route path='/' element={
-        <Navigate to="boards/68676bf998e8dcf8cb7e9d31" replace={true} />} />
+        <Navigate to="boards/690cb1d5d58ad97e9e676e69" replace={true} />} />
       <Route path='/boards/:boardId' element={<Board/>} />
 
       <Route path='/login' element={<Auth/>} />

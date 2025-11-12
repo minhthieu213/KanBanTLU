@@ -61,7 +61,7 @@ function AppBar() {
             variant="span"
             sx={{ fontSize: "1.2rem", fontWeight: "bold" }}
           >
-            TLU Trello
+            KanBan TLU
           </Typography>
         </Box>
         <Box sx={{ display: { xs: "none", md: "flex" }, gap: 1 }}>
