@@ -20,7 +20,7 @@ import Recent from "./Menu/Recent"
 import Templates from "./Menu/Templates"
 import Starred from "./Menu/Starred"
 import Profile from "./Menu/Profile"
-
+import { Link } from 'react-router-dom'
 import { useState } from "react"
 
 function AppBar() {
@@ -42,28 +42,30 @@ function AppBar() {
         gap: 2,
         overflowX: "auto",
         bgcolor: (theme) =>
-          theme.palette.mode === "dark" ? "#2c3e50" : "#1655c0",
+          theme.palette.mode === "dark" ? "#2c3e50" : "#27ae60",
         "&::-webkit-scrollbar-track": { m: 2 }
       }}
     >
       <Box sx={{ display: "flex", alignItems: "center", gap: 2 }}>
-        <AppsIcon sx={{ color: "white" }} />
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            gap: 0.5,
-            color: "white"
-          }}
-        >
-          <SvgIcon component={TrelloIcon} fontSize="medium" inheritViewBox />
-          <Typography
-            variant="span"
-            sx={{ fontSize: "1.2rem", fontWeight: "bold" }}
+        <Link to="/boards"><AppsIcon sx={{ color: "white" }} /></Link>
+        <Link to="/">
+          <Box
+            sx={{
+              display: "flex",
+              alignItems: "center",
+              gap: 0.5,
+              color: "white"
+            }}
           >
-            KanBan TLU
-          </Typography>
-        </Box>
+            <SvgIcon component={TrelloIcon} fontSize="medium" inheritViewBox />
+            <Typography
+              variant="span"
+              sx={{ fontSize: "1.2rem", fontWeight: "bold" }}
+            >
+              KanBan TLU
+            </Typography>
+          </Box>
+        </Link>
         <Box sx={{ display: { xs: "none", md: "flex" }, gap: 1 }}>
           <Workspaces />
           <Recent />

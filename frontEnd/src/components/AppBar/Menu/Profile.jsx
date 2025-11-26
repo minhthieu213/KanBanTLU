@@ -1,5 +1,5 @@
 import { useState } from 'react'
-
+import { useNavigate } from 'react-router-dom'
 import Menu from '@mui/material/Menu'
 import MenuItem from '@mui/material/MenuItem'
 import Box from '@mui/material/Box'
@@ -11,7 +11,10 @@ import PersonAdd from '@mui/icons-material/PersonAdd'
 import Settings from '@mui/icons-material/Settings'
 import Logout from '@mui/icons-material/Logout'
 import ListItemIcon from '@mui/material/ListItemIcon'
-
+import { useSelector, useDispatch } from 'react-redux'
+import { selectCurrentUser, logoutUserAPI } from '~/redux/user/userSlice'
+import { useConfirm } from 'material-ui-confirm'
+import { Link } from 'react-router-dom'
 
 function Profile() {
   const [anchorEl, setAnchorEl] = useState(null)
@@ -21,6 +24,24 @@ function Profile() {
   }
   const handleClose = () => {
     setAnchorEl(null)
+  }
+
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
+  const currentUser = useSelector(selectCurrentUser)
+  const confirmLogout = useConfirm()
+
+  const handleLogout = () => {
+    confirmLogout ({
+      title: 'Log out of your account?',
+      confirmationText: 'Yes',
+      cancellationText: 'No'
+    }).then(() => {
+      dispatch(logoutUserAPI()).then(() => {
+        navigate('/login')
+      })
+    })
+    .catch(()=>{})
   }
   return (
     <Box>
@@ -33,9 +54,9 @@ function Profile() {
           aria-haspopup="true"
           aria-expanded={open ? 'true' : undefined}
         >
-          <Avatar 
+          <Avatar
             sx={{ width: 30, height: 30 }}
-            src="https://avatars.githubusercontent.com/u/190623775?v=4"
+            src={currentUser?.avatar}
             alt='Minh Thieu'
           />
         </IconButton>
@@ -45,16 +66,20 @@ function Profile() {
         anchorEl={anchorEl}
         open={open}
         onClose={handleClose}
+        onClick={handleClose}
         MenuListProps={{
           'aria-labelledby': 'basic-button-profile'
         }}
       >
-        <MenuItem>
-          <Avatar sx={{ width: 28, height: 28, mr: 2 }} /> Profile
-        </MenuItem>
-        <MenuItem>
-          <Avatar sx={{ width: 28, height: 28, mr: 2 }} /> My account
-        </MenuItem>
+        <Link to ="/settings/account" style={{
+          color: 'inherit'
+        }}>
+          <MenuItem sx={{
+            '&:hover': { color: 'success.light' }
+          }}>
+            <Avatar sx={{ width: 28, height: 28, mr: 2 }} src={currentUser?.avatar} /> Profile
+          </MenuItem>
+        </Link>
         <Divider />
         <MenuItem>
           <ListItemIcon>
@@ -68,9 +93,11 @@ function Profile() {
           </ListItemIcon>
           Settings
         </MenuItem>
-        <MenuItem>
+        <MenuItem onClick={handleLogout} sx={{
+          '&:hover': { color: 'warning.dark',
+          '& .logout-icon': { color: 'warning.dark' } } }}>
           <ListItemIcon>
-            <Logout fontSize="small" />
+            <Logout className='logout-icon' fontSize="small" />
           </ListItemIcon>
           Logout
         </MenuItem>

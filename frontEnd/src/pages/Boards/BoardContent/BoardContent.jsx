@@ -153,12 +153,12 @@ function BoardContent({
 
     // Xu ly doi voi card
     // console.log("Hanlde drag over: ", event)
-    const {active, over} = event
+    const { active, over } = event
 
     if(!active || !over) return
 
     const { id: activeDraggingCardId, data: { current: activeDraggingCardData}} = active
-    const { id: overCardId} = over
+    const { id: overCardId } = over
 
     // Tim 2 column drag
     const activeColumn = findColumnByCardId(activeDraggingCardId)
@@ -175,10 +175,10 @@ function BoardContent({
   // Ket thuc keo
   const handleDragEnd = (event) => {
     // console.log("Handle drag end: ",event)
-    const {active, over} = event
+    const { active, over } = event
 
     // Kiem tra neu keo ra ngoai keo linh tinh tranh loi
-    if(!active || !over) return 
+    if(!active || !over) return
 
     // Xu ly keo tha card
     if(activeDragItemType === ACTIVE_DRAG_ITEM_TYPE.CARD){
@@ -189,7 +189,7 @@ function BoardContent({
 
 
       const { id: activeDraggingCardId, data: { current: activeDraggingCardData}} = active
-      const { id: overCardId} = over
+      const { id: overCardId } = over
 
       // Tim 2 column drag
       const activeColumn = findColumnByCardId(activeDraggingCardId)
@@ -304,7 +304,7 @@ function BoardContent({
       onDragEnd={handleDragEnd}
       collisionDetection={collisionDetectionStrategy} sensors={sensors}>
       <Box sx={{
-        bgcolor: (theme) => (theme.palette.mode === 'dark' ? '#34495e' : '#1976d2'),
+        bgcolor: (theme) => (theme.palette.mode === 'dark' ? '#34495e' : '#27ae60'),
         width: '100%',
         height: (theme) => theme.trello.boardContentHeight,
         p: '10px 0'

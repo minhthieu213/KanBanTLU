@@ -10,9 +10,7 @@ import {
   moveCardToDifferentColumnAPI
 } from "~/apis"
 import { cloneDeep } from "lodash"
-import Box from '@mui/material/Box'
-import CircularProgress from '@mui/material/CircularProgress'
-import Typography from '@mui/material/Typography'
+import PageLoadingSpinner from "~/components/Loading/PageLoadingSpinner"
 import {
   fetchBoardDetailsAPI,
   updateCurrentActiveBoard,
@@ -94,18 +92,7 @@ function Board() {
 
 
   if (!board) {
-    return (
-      <Box sx={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 2,
-        width: '100vw', height: '100vh'
-      }}>
-        <CircularProgress />
-        <Typography>Loading...</Typography>
-      </Box>
-    )
+    return <PageLoadingSpinner caption="Loading Board..."/>
   }
 
   return (
