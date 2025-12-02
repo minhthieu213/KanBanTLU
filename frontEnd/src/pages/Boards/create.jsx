@@ -15,8 +15,9 @@ import Button from '@mui/material/Button'
 import Radio from '@mui/material/Radio'
 import RadioGroup from '@mui/material/RadioGroup'
 import FormControlLabel from '@mui/material/FormControlLabel'
-
+import { createNewBoardAPI, updateBoardCoverAPI } from '~/apis'
 import { styled } from '@mui/material/styles'
+
 const SidebarItem = styled(Box)(({ theme }) => ({
   display: 'flex',
   alignItems: 'center',
@@ -44,23 +45,35 @@ const BOARD_TYPES = {
  * Bản chất của cái component SidebarCreateBoardModal này chúng ta sẽ trả về một cái SidebarItem để hiển thị ở màn Board List cho phù hợp giao diện bên đó, đồng thời nó cũng chứa thêm một cái Modal để xử lý riêng form create board nhé.
  * Note: Modal là một low-component mà bọn MUI sử dụng bên trong những thứ như Dialog, Drawer, Menu, Popover. Ở đây dĩ nhiên chúng ta có thể sử dụng Dialog cũng không thành vấn đề gì, nhưng sẽ sử dụng Modal để dễ linh hoạt tùy biến giao diện từ con số 0 cho phù hợp với mọi nhu cầu nhé.
  */
-function SidebarCreateBoardModal() {
+function SidebarCreateBoardModal({ afterCreateNewBoard }) {
   const { control, register, handleSubmit, reset, formState: { errors } } = useForm()
 
   const [isOpen, setIsOpen] = useState(false)
+  const [coverFile, setCoverFile] = useState(null)
   const handleOpenModal = () => setIsOpen(true)
   const handleCloseModal = () => {
     setIsOpen(false)
     // Reset lại toàn bộ form khi đóng Modal
     reset()
+    setCoverFile(null)
   }
 
 
-  const submitCreateNewBoard = (data) => {
-    const { title, description, type } = data
-    console.log('Board title: ', title)
-    console.log('Board description: ', description)
-    console.log('Board type: ', type)
+  const submitCreateNewBoard = async (data) => {
+    try {
+      // Tạo board trước
+      const newBoard = await createNewBoardAPI(data)
+
+      // Nếu có chọn cover thì upload ngay sau khi tạo board
+      if (coverFile && newBoard?._id) {
+        await updateBoardCoverAPI(newBoard._id, coverFile)
+      }
+
+      handleCloseModal()
+      afterCreateNewBoard()
+    } catch (error) {
+      console.error('Create board error:', error)
+    }
   }
 
   // <>...</> nhắc lại cho bạn anof chưa biết hoặc quên nhé: nó là React Fragment, dùng để bọc các phần tử lại mà không cần chỉ định DOM Node cụ thể nào cả.
@@ -73,7 +86,7 @@ function SidebarCreateBoardModal() {
 
       <Modal
         open={isOpen}
-        // onClose={handleCloseModal} // chỉ sử dụng onClose trong trường hợp muốn đóng Modal bằng nút ESC hoặc click ra ngoài Modal
+        onClose={handleCloseModal}
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description"
       >
@@ -154,6 +167,30 @@ function SidebarCreateBoardModal() {
                     error={!!errors['description']}
                   />
                   <FieldErrorAlert errors={errors} fieldName={'description'} />
+                </Box>
+
+                {/* Chọn cover (tùy chọn) */}
+                <Box sx={{ display: 'flex', justifyContent: 'flex-start' }}>
+                  <input
+                    accept="image/*"
+                    style={{ display: 'none' }}
+                    id="create-board-cover-input"
+                    type="file"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0]
+                      setCoverFile(file || null)
+                    }}
+                  />
+                  <label htmlFor="create-board-cover-input">
+                    <Button
+                      variant="outlined"
+                      size="small"
+                      sx={{ textTransform: 'none' }}
+                      component="span"
+                    >
+                      {coverFile ? 'Change cover image' : 'Choose cover image (optional)'}
+                    </Button>
+                  </label>
                 </Box>
 
                 {/*

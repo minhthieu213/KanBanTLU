@@ -62,7 +62,7 @@ function BoardContent({
   const lastOverId = useRef(null)
 
   useEffect(() => {
-    setOrderedColumns(board.columns)
+    setOrderedColumns(board?.columns || [])
   }, [board])
 
   // Tim column theo cardId
@@ -304,7 +304,7 @@ function BoardContent({
       onDragEnd={handleDragEnd}
       collisionDetection={collisionDetectionStrategy} sensors={sensors}>
       <Box sx={{
-        bgcolor: (theme) => (theme.palette.mode === 'dark' ? '#34495e' : '#27ae60'),
+        bgcolor: (theme) => (theme.palette.mode === 'dark' ? "#111827" : "#dcdde1"),
         width: '100%',
         height: (theme) => theme.trello.boardContentHeight,
         p: '10px 0'

@@ -8,19 +8,23 @@ import AttachmentIcon from '@mui/icons-material/Attachment'
 import Button from '@mui/material/Button'
 import Typography from '@mui/material/Typography'
 
-import {useSortable} from '@dnd-kit/sortable';
-import {CSS} from '@dnd-kit/utilities';
+import { useSortable } from '@dnd-kit/sortable'
+import { CSS } from '@dnd-kit/utilities'
+import { useDispatch } from 'react-redux'
+import { updateCurrentActiveCard } from '~/redux/activeCard/activeCardSlice'
 
 function Card({ card }) {
+  const dispatch = useDispatch()
+
   const shouldShowCardActions = () => {
     return !!card?.memberIds?.length || !!card?.comments?.length || !!card?.attachments?.length
   }
 
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging} = useSortable({
+  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
       id: card._id,
-      data: {...card}
+      data: { ...card }
     })
-  
+
   const DndKitCardStyle = {
     transform: CSS.Translate.toString(transform),
     transition,
@@ -28,13 +32,19 @@ function Card({ card }) {
     border: isDragging ? '2px solid #2980b9' : undefined
   }
 
+  const setActiveCard = () => {
+    dispatch(updateCurrentActiveCard(card))
+  }
+
   return (
-    <MuiCard ref={setNodeRef} style={DndKitCardStyle} {...listeners} {...attributes} sx={{
+    <MuiCard
+    onClick={setActiveCard}
+    ref={setNodeRef} style={DndKitCardStyle} {...listeners} {...attributes} sx={{
       cursor: 'pointer',
       boxShadow: '0 1px 1px rgba(0, 0, 0, 0.2)',
       overflow: 'unset',
       border: '1px solid transparent',
-      '&:hover': {borderColor: (theme) => theme.palette.primary.main},
+      '&:hover': {borderColor: (theme) => theme.palette.primary.main },
       display: card?.FE_placeholderCard ? 'none' : 'block'
     }}>
       {card?.cover && <CardMedia sx={{ height: 140 }} image={card?.cover} />}

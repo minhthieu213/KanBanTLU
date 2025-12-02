@@ -4,14 +4,34 @@ import { toast } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
 
 // Boards
-// export const fetchBoardDetailsAPI = async (boardId) => {
-//     const response = await axios.get(`${API_ROOT}/v1/boards/${boardId}`)
-//     return response.data
-// }
+export const fetchBoardsAPI = async (searchPath) => {
+    const response = await authorizedAxiosInstance.get(`${API_ROOT}/v1/boards/${searchPath}`)
+    return response.data
+}
 
-//Update board
+export const createNewBoardAPI = async (data) => {
+    const response = await authorizedAxiosInstance.post(`${API_ROOT}/v1/boards`, data)
+    toast.success('Board created successfully')
+    return response.data
+}
+
+
 export const updateBoardDetailsAPI = async (boardId, updateData) => {
     const response = await authorizedAxiosInstance.put(`${API_ROOT}/v1/boards/${boardId}`, updateData)
+    return response.data
+}
+
+export const updateBoardCoverAPI = async (boardId, file) => {
+    const formData = new FormData()
+    formData.append('boardCover', file)
+    const response = await authorizedAxiosInstance.put(`${API_ROOT}/v1/boards/${boardId}/cover`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+    })
+    return response.data
+}
+
+export const deleteBoardAPI = async (boardId) => {
+    const response = await authorizedAxiosInstance.delete(`${API_ROOT}/v1/boards/${boardId}`)
     return response.data
 }
 
@@ -58,5 +78,46 @@ export const verifyUserAPI = async (data) => {
 
 export const refreshTokenAPI = async () => {
     const response = await authorizedAxiosInstance.get(`${API_ROOT}/v1/users/refresh_token`)
+    return response.data
+}
+
+export const updateCardDetailsAPI = async (cardId, updateData) => {
+    const response = await authorizedAxiosInstance.put(`${API_ROOT}/v1/cards/${cardId}`, updateData)
+    return response.data
+}
+
+export const deleteCardAPI = async (cardId) => {
+    const response = await authorizedAxiosInstance.delete(`${API_ROOT}/v1/cards/${cardId}`)
+    return response.data
+}
+
+export const uploadCardAttachmentAPI = async (cardId, file) => {
+    const formData = new FormData()
+    formData.append('cardAttachment', file)
+    const response = await authorizedAxiosInstance.put(`${API_ROOT}/v1/cards/${cardId}/attachments/file`, formData, {
+        headers: { 'Content-Type': 'multipart/form-data' }
+    })
+    return response.data
+}
+
+export const uploadCardAttachmentLinkAPI = async (cardId, data) => {
+    const response = await authorizedAxiosInstance.put(`${API_ROOT}/v1/cards/${cardId}/attachments/link`, data)
+    return response.data
+}
+
+export const deleteCardAttachmentAPI = async (cardId, attachmentId, data = {}) => {
+    const response = await authorizedAxiosInstance.delete(`${API_ROOT}/v1/cards/${cardId}/attachments/${attachmentId}`, { data })
+    return response.data
+}
+
+
+export const inviteUserToBoardAPI = async (data) => {
+    const response = await authorizedAxiosInstance.post(`${API_ROOT}/v1/invitations/board`, data)
+    toast.success('User invited to board successfully')
+    return response.data
+}
+
+export const getCardDetailAPI = async (cardId) => {
+    const response = await authorizedAxiosInstance.get(`${API_ROOT}/v1/cards/${cardId}`)
     return response.data
 }

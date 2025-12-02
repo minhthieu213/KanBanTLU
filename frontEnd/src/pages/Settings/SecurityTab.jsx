@@ -38,6 +38,8 @@ function SecurityTab() {
           toast.success('Successfully changed your pass word, please login again!')
           dispatch(logoutUserAPI(false))
         }
+      }).catch(() => {
+        // Error is already handled by toast.promise
       })
     }).catch(() => {})
   }

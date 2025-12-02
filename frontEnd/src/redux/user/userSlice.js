@@ -18,7 +18,7 @@ export const loginUserAPI = createAsyncThunk(
 export const updateUserAPI = createAsyncThunk(
     'user/updateUserAPI',
     async (data) => {
-        const response = await authorizedAxiosInstance.post(`${API_ROOT}/v1/users/update`, data)
+        const response = await authorizedAxiosInstance.put(`${API_ROOT}/v1/users/update`, data)
         return response.data
     }
 )

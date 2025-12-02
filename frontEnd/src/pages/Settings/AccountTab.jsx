@@ -1,4 +1,3 @@
-import { styled } from '@mui/material/styles'
 import Box from '@mui/material/Box'
 import Typography from '@mui/material/Typography'
 import Avatar from '@mui/material/Avatar'
@@ -17,18 +16,7 @@ import { useSelector, useDispatch } from 'react-redux'
 import { selectCurrentUser, updateUserAPI } from '~/redux/user/userSlice'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
-
-const VisuallyHiddenInput = styled('input')({
-  clip: 'rect(0 0 0 0)',
-  clipPath: 'inset(50%)',
-  height: 1,
-  overflow: 'hidden',
-  position: 'absolute',
-  bottom: 0,
-  left: 0,
-  whiteSpace: 'nowrap',
-  width: 1
-})
+import VisuallyHiddenInput from '~/components/Form/VisuallyHiddenInput'
 
 function AccountTab() {
   const dispatch = useDispatch()
@@ -57,6 +45,8 @@ function AccountTab() {
       if(!res.error){
         toast.success('User updated successfully!')
       }
+    }).catch(() => {
+      // Error is already handled by toast.promise
     })
   }
 
@@ -72,13 +62,27 @@ function AccountTab() {
     // Sử dụng FormData để xử lý dữ liệu liên quan tới file khi gọi API
     let reqData = new FormData()
     reqData.append('avatar', e.target?.files[0])
-    // Cách để log được dữ liệu thông qua FormData
-    console.log('reqData: ', reqData)
-    for (const value of reqData.values()) {
-      console.log('reqData Value: ', value)
-    }
+    //  log dữ liệu thông qua FormData
+    // console.log('reqData: ', reqData)
+    // for (const value of reqData.values()) {
+    //   console.log('reqData Value: ', value)
+    // }
 
     // Gọi API...
+    toast.promise(
+      dispatch(updateUserAPI(reqData)),
+    { pending: 'Updating...' }
+    ).then(res => {
+
+      if(!res.error){
+        toast.success('User updated successfully!')
+      }
+
+      e.target.value = ''
+    }).catch(() => {
+      // Error is already handled by toast.promise
+      e.target.value = ''
+    })
   }
 
   return (
@@ -101,7 +105,7 @@ function AccountTab() {
           <Box>
             <Avatar
               sx={{ width: 84, height: 84, mb: 1 }}
-              alt="TrungQuanDev"
+              alt={currentUser?.displayName}
               src={currentUser?.avatar}
             />
             <Tooltip title="Upload a new image to update your avatar immediately.">

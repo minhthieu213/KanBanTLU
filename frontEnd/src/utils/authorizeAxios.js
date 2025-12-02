@@ -63,6 +63,8 @@ authorizedAxiosInstance.interceptors.response.use( (response) => {
       // eslint-disable-next-line no-unused-vars
       return refreshTokenPromise.then(accessToken => {
         return authorizedAxiosInstance(originalRequest)
+      }).catch(error => {
+        return Promise.reject(error)
       })
     }
 

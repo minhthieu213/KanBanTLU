@@ -24,7 +24,8 @@ const update = async (req, res, next) => {
 const deleteColumn = async (req, res, next) => {
     try {
         const columnId = req.params.id
-        const result = await columnService.deleteColumn(columnId)
+        const userId = req.jwtDecoded._id
+        const result = await columnService.deleteColumn(columnId, userId)
         res.status(StatusCodes.OK).json(result)
     } catch (error) {
         next(error)

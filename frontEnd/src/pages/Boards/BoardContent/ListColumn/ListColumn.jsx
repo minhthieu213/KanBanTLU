@@ -52,7 +52,7 @@ function ListColumn({ columns }) {
 
   return (
     <SortableContext
-      items={columns.map(c => c._id)}
+      items={columns?.map(c => c._id) || []}
       strategy={horizontalListSortingStrategy}>
       <Box sx={{
         bgcolor: 'inherit',
@@ -76,7 +76,7 @@ function ListColumn({ columns }) {
             height: 'fit-content',
             borderRadius: '6px'
           }}>
-            <Button sx={{ color: 'white', width: '100%', justifyContent: 'flex-start', pl: 2.5, py: 1 }} startIcon={<AddIcon/>}>
+            <Button sx={{ color: '#353b48', width: '100%', justifyContent: 'flex-start', pl: 2.5, py: 1 }} startIcon={<AddIcon/>}>
               Add new column
             </Button>
           </Box>
@@ -102,9 +102,9 @@ function ListColumn({ columns }) {
               value={newColumnTitle}
               onChange={(e) => setNewColumnTitle(e.target.value)}
               sx={{
-                "& label": { color: "white" },
-                "& input": { color: "white" },
-                "& label.Mui-focused": { color: "white" },
+                "& label": { color: "#353b48" },
+                "& input": { color: "#353b48" },
+                "& label.Mui-focused": { color: "#353b48" },
                 "& .MuiOutlinedInput-root": {
                   "& fieldset": {
                     borderColor: "white"
@@ -124,6 +124,7 @@ function ListColumn({ columns }) {
               sx={{
                 boxShadow: 'none',
                 border: '0.5px solid',
+                color: '#353b48',
                 borderColor: (theme) => theme.palette.success.main,
                 '&:hover': { bgcolor: (theme) => theme.palette.success.main }
               }}>Add column</Button>
@@ -131,7 +132,7 @@ function ListColumn({ columns }) {
                 onClick={toggleOpenColumnForm}
                 fontSize="small"
                 sx={{
-                  color: "white",
+                  color: "#353b48",
                   cursor:"pointer",
                   '&:hover': { color: (theme) => theme.palette.warning.light }
                 }}

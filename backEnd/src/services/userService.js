@@ -7,6 +7,7 @@ import { pickUser } from "~/utils/formatter"
 import {env} from '~/config/environment'
 import {JwtProvider} from '~/providers/JwtProvider'
 import { ResendProvider } from "~/providers/ResendProvider"
+import { CloudinaryProvider } from "~/providers/CloudinaryProvider"
 
 const createNew = async (reqBody) => {
     try {
@@ -109,7 +110,7 @@ const refreshToken = async (clientRefreshToken) => {
     } catch (error) { throw error}
 }
 
-const update = async (userId, reqBody) => {
+const update = async (userId, reqBody, userAvatarFile) => {
     try {
         const existUser = await userModel.findOneById(userId)
         if (!existUser) throw new ApiError(StatusCodes.NOT_FOUND, 'Account not found!')
@@ -130,15 +131,18 @@ const update = async (userId, reqBody) => {
             updateData.displayName = reqBody.displayName
         }
 
-        // Nếu có thay đổi avatar (FormData)
-        if (reqBody.avatar) {
-            updateData.avatar = reqBody.avatar
+        // Nếu có thay đổi avatar (FormData) - upload lên Cloudinary
+        if (userAvatarFile) {
+            const uploadResult = await CloudinaryProvider.streamUpload(userAvatarFile.buffer, 'users')
+            updateData.avatar = uploadResult.secure_url
         }
 
+        // Kiểm tra có dữ liệu để update không
         if (Object.keys(updateData).length === 0) {
             throw new ApiError(StatusCodes.BAD_REQUEST, 'No data to update!')
         }
 
+        // Gọi update 1 lần duy nhất với tất cả dữ liệu
         const updatedUser = await userModel.update(existUser._id, updateData)
         return pickUser(updatedUser)
     } catch (error) { throw error}

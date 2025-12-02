@@ -25,7 +25,8 @@ import {
 
 import { useDispatch, useSelector } from 'react-redux'
 import { cloneDeep } from 'lodash'
-import { createNewCardAPI, deleteColumnAPI } from '~/apis'
+import { createNewCardAPI, deleteColumnAPI, updateColumnDetailsAPI } from '~/apis'
+import ToggleFocusInput from '~/components/Form/ToggleFocusInput'
 
 function Column({ column }) {
   const dispatch = useDispatch()
@@ -108,6 +109,15 @@ function Column({ column }) {
     }).catch(() => {})
   }
 
+  const onUpdateColumnTitle = (newTitle) => {
+    updateColumnDetailsAPI(column._id, { title: newTitle }).then(() => {
+      const columnToUpdate= columnToUpdate.map(c => c._id)
+      const newBoard = { ...board }
+      if(columnToUpdate) columnToUpdate.title = newTitle
+      dispatch(updateCurrentActiveBoard(newBoard))
+    })
+  }
+
   return (
     <div ref={setNodeRef} style={DndKitColumnStyle} {...attributes}>
       <Box
@@ -129,9 +139,14 @@ function Column({ column }) {
           alignItems: 'center',
           justifyContent: 'space-between'
         }}>
-          <Typography
+          {/* <Typography
             sx={{ fontWeight: 'bold', cursor: 'pointer' }}
-          >{column?.title}</Typography>
+          >{column?.title}
+          </Typography> */}
+          <ToggleFocusInput
+            value={column?.title}
+            onChangedValue={onUpdateColumnTitle}
+            data-no-dnd="true"/>
           <Tooltip title="More options">
             <MoreVertIcon
               id="basic-button-workspaces"

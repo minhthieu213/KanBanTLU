@@ -18,7 +18,7 @@ function App() {
   return (
     <Routes>
       <Route path='/' element={
-        <Navigate to="boards/690cb1d5d58ad97e9e676e69" replace={true} />} 
+        <Navigate to="boards/" replace={true} />} 
       />
       <Route element={<ProtectedRoutes user={currentUser}/>}>
         <Route path='/boards/:boardId' element={<Board/>} />

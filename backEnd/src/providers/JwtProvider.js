@@ -29,7 +29,7 @@ const normalizeExpiresIn = (tokenLife) => {
 /*
 Function tao moi 1 token can 3 tham so dau vao
 - userInfo: Nhung thong tin muon dinh kem vao token
-- secretSignature: Chu ky bi mat (dang 1 chuoi string ngau nhien)
+- secretSignature: Chu ky bi mat (dang 1 chuoi string ngau nhien) 
 - tokenLife: Thoi gian song cua token
  */
 const generateToken = async (userInfo, secretSignature, tokenLife) => {

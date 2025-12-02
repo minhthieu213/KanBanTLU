@@ -1,9 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit'
 import { activeBoardReducer } from './activeBoard/activeBoardSlice'
+import { activeCardReducer } from './activeCard/activeCardSlice'
 import { userReducer } from './user/userSlice'
 import { combineReducers } from '@reduxjs/toolkit'
 import { persistReducer } from 'redux-persist'
 import storage from 'redux-persist/lib/storage'
+import { notificationReducer } from './notifications/notificationsSlice'
 
 const persistConfig = {
   key: 'root',
@@ -13,7 +15,9 @@ const persistConfig = {
 
 const reducers = combineReducers({
   activeBoard: activeBoardReducer,
-  user: userReducer
+  activeCard: activeCardReducer,
+  user: userReducer,
+  notifications: notificationReducer
 })
 
 const persistedReducers = persistReducer(persistConfig, reducers)

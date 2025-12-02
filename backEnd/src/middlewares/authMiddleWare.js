@@ -25,6 +25,7 @@ const isAuthorized = async (req, res, next) => {
         // Neu accessToken het han > 1h
         if (error?.message?.includes('jwt expired')) {
             next(new ApiError(StatusCodes.GONE, 'Need to refresh foken.'))
+            return
         }
 
         // Neu loi khac

@@ -5,15 +5,23 @@ import svgr from 'vite-plugin-svgr'
 // https://vitejs.dev/config/
 export default defineConfig({
   plugins: [
-    react(),
-    svgr()
-  ],
+  svgr(),
+  react({
+    jsxImportSource: '@emotion/react',
+    babel: {
+      plugins: ['@emotion/babel-plugin'],
+    },
+  })
+],
   resolve: {
     alias: [
       { find: '~', replacement: '/src' }
     ]
   },
   optimizeDeps: {
-    include: ['@mui/material/Tooltip', '@emotion/styled']
-  }
+  include: [
+    '@emotion/react', 
+    '@emotion/styled', 
+    '@mui/material/Tooltip'
+  ]}
 })

@@ -96,6 +96,7 @@ const deleteManyByColumnId = async (columnId) => {
     }
 }
 
+
 export const userModel = {
   USER_COLLECTION_NAME,
   USER_COLLECTION_SCHEMA,
@@ -103,5 +104,5 @@ export const userModel = {
   findOneById,
   findOneByEmail,
   update,
-  deleteManyByColumnId
+  deleteManyByColumnId,
 }

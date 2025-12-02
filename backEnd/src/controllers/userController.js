@@ -24,14 +24,14 @@ const login = async (req, res, next) => {
         const result = await userService.login(req.body)
         
         res.cookie('accessToken', result.accessToken, {
-            httpOnly: 'true',
+            httpOnly: true,
             secure: true,
             sameSite: 'none',
             maxAge: ms('14 days')
         })
 
         res.cookie('refreshToken', result.refreshToken, {
-            httpOnly: 'true',
+            httpOnly: true,
             secure: true,
             sameSite: 'none',
             maxAge: ms('14 days')
@@ -64,12 +64,15 @@ const update = async (req, res, next) => {
     try {
         // req.jwtDecoded được set bởi authMiddleware.isAuthorized
         const userId = req.jwtDecoded._id
-        const result = await userService.update(userId, req.body)
+        const userAvatarFile = req.file
+        console.log(userAvatarFile)
+        const result = await userService.update(userId, req.body, userAvatarFile)
         res.status(StatusCodes.OK).json(result)
     } catch (error) {
         next(error)
     }
 }
+
 
 export const userController = {
     createNew,

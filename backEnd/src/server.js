@@ -7,6 +7,9 @@ import { APIs_V1 } from './routes/v1'
 import { errorHandlingMiddleware } from './middlewares/errorHandlingMiddleware'
 import { corsOptions } from './config/cors'
 import cookieParser from 'cookie-parser'
+import http from 'http'
+import socketIo from 'socket.io'
+import { inviteUserToBoardSocket } from './sockets/inviteUserToBoardSocket'
 
 const START_SERVER = () => {
 
@@ -27,8 +30,13 @@ const START_SERVER = () => {
   // Middleware xu ly loi tap trung
   app.use(errorHandlingMiddleware)
 
+  const server = http.createServer(app)
+  const io = socketIo(server, {cors: corsOptions})
+  io.on('connection', (socket) => {
+    inviteUserToBoardSocket(socket)
+  })
 
-  app.listen(env.APP_PORT, env.APP_HOST, () => {
+  server.listen(env.APP_PORT, env.APP_HOST, () => {
 
     console.log(`Hello Minh, BackEnd server running succesfully at ${ env.APP_HOST }:${ env.APP_PORT }/`)
   })
